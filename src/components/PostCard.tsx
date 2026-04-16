@@ -2,10 +2,6 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
-<<<<<<< HEAD
-=======
-import { auth } from '../firebase';
->>>>>>> 10c5b2f5f68a9f7126f4f756ee74c038e23a51bd
 
 interface PostCardProps {
   post: any;
@@ -16,7 +12,7 @@ export function PostCard({ post }: PostCardProps) {
   const hasTrackedImpression = useRef(false);
 
   useEffect(() => {
-    if (!post.id || hasTrackedImpression.current) return;
+    if (!post.slug || hasTrackedImpression.current) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -33,24 +29,19 @@ export function PostCard({ post }: PostCardProps) {
     }
 
     return () => observer.disconnect();
-  }, [post.id]);
+  }, [post.slug]);
 
   const trackImpression = async () => {
     if (hasTrackedImpression.current) return;
     hasTrackedImpression.current = true;
 
     try {
-<<<<<<< HEAD
       // Skip tracking for admins
       if (typeof window !== 'undefined' && sessionStorage.getItem('admin_unlocked') === 'true') {
         return;
-=======
-      if (auth.currentUser) {
-        return; // Skip tracking for logged-in users (admins)
->>>>>>> 10c5b2f5f68a9f7126f4f756ee74c038e23a51bd
       }
 
-      const impKey = `imp_${post.id}`;
+      const impKey = `imp_${post.slug}`;
       const lastImp = localStorage.getItem(impKey);
       const now = Date.now();
       const TWELVE_HOURS = 12 * 60 * 60 * 1000;
@@ -62,11 +53,7 @@ export function PostCard({ post }: PostCardProps) {
         headers: {
           'Content-Type': 'application/json',
         },
-<<<<<<< HEAD
         body: JSON.stringify({ slug: post.slug, type: 'impression' }),
-=======
-        body: JSON.stringify({ postId: post.id, type: 'impression' }),
->>>>>>> 10c5b2f5f68a9f7126f4f756ee74c038e23a51bd
       });
 
       localStorage.setItem(impKey, now.toString());
@@ -77,17 +64,12 @@ export function PostCard({ post }: PostCardProps) {
 
   const trackClick = async () => {
     try {
-<<<<<<< HEAD
       // Skip tracking for admins
       if (typeof window !== 'undefined' && sessionStorage.getItem('admin_unlocked') === 'true') {
         return;
-=======
-      if (auth.currentUser) {
-        return; // Skip tracking for logged-in users (admins)
->>>>>>> 10c5b2f5f68a9f7126f4f756ee74c038e23a51bd
       }
 
-      const clickKey = `click_${post.id}`;
+      const clickKey = `click_${post.slug}`;
       const lastClick = localStorage.getItem(clickKey);
       const now = Date.now();
       const TWELVE_HOURS = 12 * 60 * 60 * 1000;
@@ -99,11 +81,7 @@ export function PostCard({ post }: PostCardProps) {
         headers: {
           'Content-Type': 'application/json',
         },
-<<<<<<< HEAD
         body: JSON.stringify({ slug: post.slug, type: 'click' }),
-=======
-        body: JSON.stringify({ postId: post.id, type: 'click' }),
->>>>>>> 10c5b2f5f68a9f7126f4f756ee74c038e23a51bd
       });
 
       localStorage.setItem(clickKey, now.toString());
